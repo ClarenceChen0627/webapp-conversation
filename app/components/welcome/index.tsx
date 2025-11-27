@@ -196,6 +196,14 @@ const Welcome: FC<IWelcomeProps> = ({
       return (
         <div>
           <AppInfoComp siteInfo={siteInfo} />
+          <div className="mt-3 rounded-xl border border-indigo-100 bg-indigo-25 px-4 py-3">
+            <div className="text-sm font-medium text-gray-900">
+              {t('app.chat.jobAssistantTitle')}
+            </div>
+            <p className="mt-1 text-xs text-gray-600">
+              {t('app.chat.jobAssistantSubtitle')}
+            </p>
+          </div>
           <TemplateVarPanel
             isFold={false}
             header={
@@ -218,7 +226,17 @@ const Welcome: FC<IWelcomeProps> = ({
       <TemplateVarPanel
         isFold={false}
         header={
-          <AppInfoComp siteInfo={siteInfo} />
+          <>
+            <AppInfoComp siteInfo={siteInfo} />
+            <div className="mt-3 rounded-xl border border-indigo-100 bg-indigo-25 px-4 py-3">
+              <div className="text-sm font-medium text-gray-900">
+                {t('app.chat.jobAssistantTitle')}
+              </div>
+              <p className="mt-1 text-xs text-gray-600">
+                {t('app.chat.jobAssistantSubtitle')}
+              </p>
+            </div>
+          </>
         }
       >
         <ChatBtn onClick={handleChat} />

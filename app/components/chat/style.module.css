@@ -52,12 +52,12 @@
 }
 
 .textArea {
-  padding-top: 13px;
-  padding-bottom: 13px;
-  padding-right: 90px;
-  border-radius: 12px;
-  line-height: 20px;
-  background-color: #fff;
+  padding-top: 11px;
+  padding-bottom: 11px;
+  padding-right: 96px;
+  border-radius: 9999px;
+  line-height: 1.6;
+  background-color: transparent;
 }
 
 .textArea:hover {

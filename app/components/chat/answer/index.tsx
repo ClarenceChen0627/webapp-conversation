@@ -154,7 +154,7 @@ const Answer: FC<IAnswerProps> = ({
   const agentModeAnswer = (
     <div>
       {agent_thoughts?.map((item, index) => (
-        <div key={index}>
+        <div key={index} className="space-y-2">
           {item.thought && (
             <StreamdownMarkdown content={item.thought} />
           )}
@@ -179,7 +179,7 @@ const Answer: FC<IAnswerProps> = ({
   return (
     <div key={id}>
       <div className="flex items-start">
-        <div className={`${s.answerIcon} w-10 h-10 shrink-0`}>
+        <div className={`${s.answerIcon} mr-2 w-10 h-10 shrink-0`}>
           {isResponding
             && (
               <div className={s.typeingIcon}>
@@ -187,9 +187,11 @@ const Answer: FC<IAnswerProps> = ({
               </div>
             )}
         </div>
-        <div className={`${s.answerWrap} max-w-[calc(100%-3rem)]`}>
+        <div className={`${s.answerWrap} max-w-[min(640px,80vw)]`}>
           <div className={`${s.answer} relative text-sm text-gray-900`}>
-            <div className={`ml-2 py-3 px-4 bg-gray-100 rounded-tr-2xl rounded-b-2xl ${workflowProcess && 'min-w-[480px]'}`}>
+            <div
+              className={`ml-2 rounded-2xl border border-gray-100 bg-gray-50 px-4 py-3 text-sm leading-relaxed shadow-sm ${workflowProcess && 'min-w-[480px]'}`}
+            >
               {workflowProcess && (
                 <WorkflowProcess data={workflowProcess} hideInfo />
               )}

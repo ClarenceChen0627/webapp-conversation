@@ -170,8 +170,8 @@ const Chat: FC<IChatProps> = ({
       </div>
       {
         !isHideSendInput && (
-          <div className='fixed z-10 bottom-0 left-1/2 transform -translate-x-1/2 pc:ml-[122px] tablet:ml-[96px] mobile:ml-0 pc:w-[794px] tablet:w-[794px] max-w-full mobile:w-full px-3.5'>
-            <div className='p-[5.5px] max-h-[150px] bg-white border-[1.5px] border-gray-200 rounded-xl overflow-y-auto'>
+          <div className='fixed inset-x-0 bottom-0 z-20 flex justify-center px-3.5 pb-3 pointer-events-none'>
+            <div className='relative max-h-[180px] w-full pc:w-[794px] tablet:w-[794px] mobile:w-full rounded-2xl border border-gray-200/70 bg-white/95 px-2.5 py-2 shadow-[0_10px_30px_rgba(15,23,42,0.14)] backdrop-blur-sm overflow-y-auto pointer-events-auto'>
               {
                 visionConfig?.enabled && (
                   <>
@@ -207,10 +207,7 @@ const Chat: FC<IChatProps> = ({
                 )
               }
               <Textarea
-                className={`
-                  block w-full px-2 pr-[118px] py-[7px] leading-5 max-h-none text-base text-gray-700 outline-none appearance-none resize-none
-                  ${visionConfig?.enabled && 'pl-12'}
-                `}
+                className={`${s.textArea} block w-full pr-[118px] text-base text-gray-700 outline-none appearance-none resize-none ${visionConfig?.enabled ? 'pl-12' : 'pl-3'}`}
                 value={query}
                 onChange={handleContentChange}
                 onKeyUp={handleKeyUp}
@@ -218,7 +215,7 @@ const Chat: FC<IChatProps> = ({
                 autoSize
               />
               <div className="absolute bottom-2 right-6 flex items-center h-8">
-                <div className={`${s.count} mr-3 h-5 leading-5 text-sm bg-gray-50 text-gray-500 px-2 rounded`}>{query.trim().length}</div>
+                <div className={`${s.count} mr-3 inline-flex items-center h-5 px-2 rounded-full bg-gray-50 text-xs text-gray-500`}>{query.trim().length}</div>
                 <Tooltip
                   selector='send-tip'
                   htmlContent={
