@@ -62,5 +62,5 @@ export const generationConversationName = async (id: string) => {
 }
 
 export const deleteConversation = async (id: string) => {
-  return del(`conversations/${id}`, { body: {} })
+  return del(`conversations/${id}`)
 }

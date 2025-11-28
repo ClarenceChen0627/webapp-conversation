@@ -635,16 +635,21 @@ const Main: FC<IMainProps> = () => {
   }
 
   const handleDeleteConversation = async (id: string) => {
-    await deleteConversation(id)
-    notify({ type: 'success', message: t('common.api.success') })
-    setConversationList(produce(conversationList, (draft) => {
-      const index = draft.findIndex(item => item.id === id)
-      if (index > -1) {
-        draft.splice(index, 1)
+    try {
+      await deleteConversation(id)
+      notify({ type: 'success', message: t('common.api.success') })
+      setConversationList(produce(conversationList, (draft) => {
+        const index = draft.findIndex(item => item.id === id)
+        if (index > -1) {
+          draft.splice(index, 1)
+        }
+      }))
+      if (id === currConversationId) {
+        handleConversationIdChange('-1')
       }
-    }))
-    if (id === currConversationId) {
-      handleConversationIdChange('-1')
+    }
+    catch (e: any) {
+      notify({ type: 'error', message: t('common.api.error') })
     }
   }
 
