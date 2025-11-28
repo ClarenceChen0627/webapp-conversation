@@ -13,6 +13,7 @@ import WorkflowProcess from '@/app/components/workflow/workflow-process'
 import { randomString } from '@/utils/string'
 import ImageGallery from '../../base/image-gallery'
 import LoadingAnim from '../loading-anim'
+import MatchReport from '../match-report'
 import s from '../style.module.css'
 import Thought from '../thought'
 
@@ -85,6 +86,25 @@ const Answer: FC<IAnswerProps> = ({
   const isAgentMode = !!agent_thoughts && agent_thoughts.length > 0
 
   const { t } = useTranslation()
+
+  const matchReportData = React.useMemo(() => {
+    if (!content || isAgentMode) { return null }
+    try {
+      const trimmed = content.trim()
+      if (trimmed.startsWith('{') && trimmed.endsWith('}')) {
+        const data = JSON.parse(trimmed)
+        if (data && typeof data === 'object') {
+          if ('匹配度评分（0-100）' in data || 'Match Score' in data || '匹配度评分' in data) {
+            return { jobs: [data] }
+          }
+          if (Array.isArray(data.jobs)) {
+            return data
+          }
+        }
+      }
+    } catch (e) { }
+    return null
+  }, [content, isAgentMode])
 
   /**
    * Render feedback results (distinguish between users and administrators)
@@ -201,8 +221,9 @@ const Answer: FC<IAnswerProps> = ({
                 )
                 : (isAgentMode
                   ? agentModeAnswer
-                  : (
-                    <StreamdownMarkdown content={content} />
+                  : (matchReportData
+                    ? <MatchReport data={matchReportData} />
+                    : <StreamdownMarkdown content={content} />
                   ))}
               {suggestedQuestions.length > 0 && (
                 <div className="mt-3">
