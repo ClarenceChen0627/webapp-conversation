@@ -294,6 +294,8 @@ const baseFetch = (url: string, fetchOptions: any, { needAllResponseContent }: I
                   new Promise(() => {
                     bodyJson.then((data: any) => {
                       Toast.notify({ type: 'error', message: data.message })
+                    }).catch((e: any) => {
+                      Toast.notify({ type: 'error', message: 'Http Error' })
                     })
                   })
               }
