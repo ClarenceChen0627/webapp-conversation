@@ -11,9 +11,10 @@ import StreamdownMarkdown from '@/app/components/base/streamdown-markdown'
 import Tooltip from '@/app/components/base/tooltip'
 import WorkflowProcess from '@/app/components/workflow/workflow-process'
 import { randomString } from '@/utils/string'
+import { parseRecommendations } from '@/utils/recommendation'
+import RecommendationReport from '../recommendation-report'
 import ImageGallery from '../../base/image-gallery'
 import LoadingAnim from '../loading-anim'
-import MatchReport from '../match-report'
 import s from '../style.module.css'
 import Thought from '../thought'
 
@@ -87,25 +88,6 @@ const Answer: FC<IAnswerProps> = ({
 
   const { t } = useTranslation()
 
-  const matchReportData = React.useMemo(() => {
-    if (!content || isAgentMode) { return null }
-    try {
-      const trimmed = content.trim()
-      if (trimmed.startsWith('{') && trimmed.endsWith('}')) {
-        const data = JSON.parse(trimmed)
-        if (data && typeof data === 'object') {
-          if ('匹配度评分（0-100）' in data || 'Match Score' in data || '匹配度评分' in data) {
-            return { jobs: [data] }
-          }
-          if (Array.isArray(data.jobs)) {
-            return data
-          }
-        }
-      }
-    } catch (e) { }
-    return null
-  }, [content, isAgentMode])
-
   /**
    * Render feedback results (distinguish between users and administrators)
    * User reviews cannot be cancelled in Console
@@ -173,26 +155,35 @@ const Answer: FC<IAnswerProps> = ({
 
   const agentModeAnswer = (
     <div>
-      {agent_thoughts?.map((item, index) => (
-        <div key={index}>
-          {item.thought && (
-            <StreamdownMarkdown content={item.thought} />
-          )}
-          {/* {item.tool} */}
-          {/* perhaps not use tool */}
-          {!!item.tool && (
-            <Thought
-              thought={item}
-              allToolIcons={allToolIcons || {}}
-              isFinished={!!item.observation || !isResponding}
-            />
-          )}
+      {agent_thoughts?.map((item, index) => {
+        // 检查是否为推荐结果JSON
+        const recommendationsData = item.thought ? parseRecommendations(item.thought) : null
 
-          {getImgs(item.message_files).length > 0 && (
-            <ImageGallery srcs={getImgs(item.message_files).map(item => item.url)} />
-          )}
-        </div>
-      ))}
+        return (
+          <div key={index}>
+            {item.thought && recommendationsData
+              ? (
+                <RecommendationReport data={recommendationsData} />
+              )
+              : item.thought && (
+                <StreamdownMarkdown content={item.thought} />
+              )}
+            {/* {item.tool} */}
+            {/* perhaps not use tool */}
+            {!!item.tool && (
+              <Thought
+                thought={item}
+                allToolIcons={allToolIcons || {}}
+                isFinished={!!item.observation || !isResponding}
+              />
+            )}
+
+            {getImgs(item.message_files).length > 0 && (
+              <ImageGallery srcs={getImgs(item.message_files).map(item => item.url)} />
+            )}
+          </div>
+        )
+      })}
     </div>
   )
 
@@ -221,10 +212,14 @@ const Answer: FC<IAnswerProps> = ({
                 )
                 : (isAgentMode
                   ? agentModeAnswer
-                  : (matchReportData
-                    ? <MatchReport data={matchReportData} />
-                    : <StreamdownMarkdown content={content} />
-                  ))}
+                  : (() => {
+                    // 检查非Agent模式下是否也是推荐结果JSON
+                    const recommendationsData = parseRecommendations(content)
+                    if (recommendationsData) {
+                      return <RecommendationReport data={recommendationsData} />
+                    }
+                    return <StreamdownMarkdown content={content} />
+                  })())}
               {suggestedQuestions.length > 0 && (
                 <div className="mt-3">
                   <div className="flex gap-1 mt-1 flex-wrap">

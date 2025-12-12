@@ -96,6 +96,41 @@ a {
   text-decoration: none;
 }
 
+/* Print styles for recommendation reports */
+@media print {
+  @page {
+    margin: 1cm;
+  }
+
+  body {
+    background: white !important;
+  }
+
+  /* Hide non-essential elements when printing */
+  .print\:hidden {
+    display: none !important;
+  }
+
+  /* Ensure report content is visible */
+  .bg-white {
+    background: white !important;
+  }
+
+  /* Remove shadows for print */
+  .shadow-lg,
+  .shadow-md,
+  .shadow-sm {
+    box-shadow: none !important;
+  }
+
+  /* Ensure good page breaks */
+  .recommendation-card,
+  .border-2 {
+    page-break-inside: avoid;
+    break-inside: avoid;
+  }
+}
+
 /* @media (prefers-color-scheme: dark) {
   html {
     color-scheme: dark;
